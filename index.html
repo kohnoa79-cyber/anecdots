@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>АНЕКДОТИ ТА ЧОРНИЙ ГУМОР</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,800&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="comic-header">
+      <div class="title-block">
+        <h1>АНЕКДОТИ ТА ЧОРНИЙ ГУМОР</h1>
+        <span class="issue-tag" id="dbStatsTag">6 ПІДГРУП • БЕЗ ЗАВИСАНЬ</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="generator">⚡ Стрічка</button>
+      <button class="tab-btn" data-tab="favorites">❤️ Обране <span class="badge-count" id="favCount">0</span></button>
+      <button class="tab-btn" data-tab="custom">➕ Свій <span class="badge-count" id="customCount">0</span></button>
+    </nav>
+
+    <main id="tab-generator">
+      <div class="control-panel">
+        <div class="panel-top-row">
+          <span class="panel-label">Підгрупа:</span>
+          <button class="cycle-toggle active" id="cycleToggleBtn">🔁 Без повторів: УВІМК</button>
+        </div>
+        <div class="categories-row" id="categoryRow">
+          <button class="cat-chip active" data-cat="all">🎲 Усі</button>
+          <button class="cat-chip" data-cat="classic">😂 Класика</button>
+          <button class="cat-chip" data-cat="dark">🖤 Чорний гумор</button>
+          <button class="cat-chip" data-cat="dialogues">💬 Діалоги</button>
+          <button class="cat-chip" data-cat="family">🏠 Сім'я й сусіди</button>
+          <button class="cat-chip" data-cat="crime">⚖️ Менти й суди</button>
+          <button class="cat-chip" data-cat="work">🪖 Робота й життя</button>
+        </div>
+      </div>
+
+      <div class="bubble-wrapper">
+        <div class="onomatopoeia" id="onomatopoeiaBadge">ХА-ХА!</div>
+        <div class="speech-bubble">
+          <div class="bubble-meta">
+            <span class="source-pill" id="sourcePill">⚡ БАЗА</span>
+            <span class="source-pill" id="catPill" style="background:#FFF;">🎲 УСІ</span>
+          </div>
+
+          <div class="joke-text" id="jokeDisplay"></div>
+
+          <div class="bubble-actions">
+            <button class="action-btn" id="copyBtn">📋 Копіювати</button>
+            <button class="action-btn" id="favBtn">🤍 В обране</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn">💥 НАСТУПНИЙ АНЕКДОТ!</button>
+    </main>
+
+    <section id="tab-favorites" class="section-card hidden">
+      <h2 class="section-title">❤️ Збережені</h2>
+      <div id="favoritesList"></div>
+    </section>
+
+    <section id="tab-custom" class="section-card hidden">
+      <h2 class="section-title">➕ Додати свій анекдот</h2>
+      <select id="customCatSelect" class="comic-input">
+        <option value="classic">😂 Класика</option>
+        <option value="dark">🖤 Чорний гумор</option>
+        <option value="dialogues">💬 Діалоги</option>
+        <option value="family">🏠 Сім'я й сусіди</option>
+        <option value="crime">⚖️ Менти й суди</option>
+        <option value="work">🪖 Робота й життя</option>
+      </select>
+      <textarea id="customJokeInput" class="comic-input" placeholder="Пиши нормальний анекдот або жорсткий чорний гумор..."></textarea>
+      <button class="save-custom-btn" id="saveCustomBtn">💾 ЗБЕРЕГТИ!</button>
+
+      <h3 class="section-title" style="margin-top:8px;">Твої додані:</h3>
+      <div id="customList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Скопійовано!</div>
+
+<script src="./script.js" type="module">
+</script>
+</body>
+</html>
